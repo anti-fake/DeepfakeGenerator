@@ -1,0 +1,14 @@
+pytest-runner
+openai-whisper
+onnxruntime-gpu
+addict
+simplejson
+modelscope
+num2words
+nemo_text_processing
+WeTextProcessing 
+xphonebr 
+ctranslate2==4.5.0
+pyphen
+bg-text-normalizer
+git+https://github.com/TartuNLP/tts_preprocess_et.git

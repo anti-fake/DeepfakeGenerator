@@ -1,0 +1,45 @@
+# Basic X-Voice inference config.
+# Update ckpt_file to the actual Stage1 checkpoint path before running.
+
+model = "XVoice_Base_Stage1"
+model_cfg = "src/x_voice/configs/XVoice_Base_Stage1.yaml"
+ckpt_file = "ckpts/stage1_model_600000.safetensors"
+vocab_file = "src/x_voice/infer/examples/vocab.txt"
+
+ref_audio = "infer/examples/basic/newtest2.wav" # "infer/examples/basic/basic_ref_en.wav"
+ref_text = "평소에는 지하철을 타고 다니는데 오늘은 늦어서 택시를 타고 왔어." # "Some call me nature, others call me mother nature."
+gen_text = "평소에는 버스를 타고 다니는데 오늘은 늦어서 택시를 타고 왔어." # "I don't really care what you call me. I've been a silent spectator, watching species evolve, empires rise and fall. But always remember, I am mighty and enduring."
+gen_file = ""
+
+ref_lang = ""
+gen_lang = ""
+auto_detect_lang = true
+normalize_text = true
+
+sp_type = "syllable"
+srp_ckpt_file = ""
+srp_model_cfg = ""
+
+output_dir = "tests"
+output_file = "infer_cli_basic.wav"
+save_chunk = false
+remove_silence = false
+
+vocoder_name = "vocos"
+load_vocoder_from_local = true
+
+target_rms = 0.1
+cross_fade_duration = 0.15
+nfe_step = 32
+cfg_strength = 2.5
+layered = true
+cfg_strength2 = 4.0
+cfg_schedule = "square"
+cfg_decay_time = 0.6
+sway_sampling_coef = -1.0
+speed = 1.0
+
+denoise_ref = true
+loudness_norm = true
+post_processing = true
+reverse = false

@@ -1,0 +1,6 @@
+[submodule "F5-TTS"]
+	path = F5-TTS
+	url = https://github.com/SWivid/F5-TTS
+[submodule "src/third_party/BigVGAN"]
+	path = src/third_party/BigVGAN
+	url = https://github.com/NVIDIA/BigVGAN.git

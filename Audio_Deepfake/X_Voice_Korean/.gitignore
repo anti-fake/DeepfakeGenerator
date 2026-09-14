@@ -1,0 +1,31 @@
+src/x_voice.egg-info/
+__pycache__/
+*.pyc
+*qyl_test*
+outputs/
+runs/
+*.safetensors
+my_vocoder
+tests/
+.gradio/
+# Local training/evaluation artifacts
+*.pt
+*.pth
+wandb/
+results
+eval_compare/
+ckpts/*
+!ckpts/README.md
+!ckpts/XVoice_KO_Replay_1100h_SylFix_v2/
+!ckpts/XVoice_KO_Replay_1100h_SylFix_v2/vocab.txt
+data/MSS_Korean_Train_ipa_v6/
+data/XVoice_KOEN_CS_249h_ipa_v6
+data/XVoice_Stage1_1100h_ipa_v6
+data/XVoice_Stage1_1100h_sylfix_ipa_v6
+data/x_voice_eval
+
+# Internship source documents (reference-only; never publish)
+20260826_하계연수생 최종보고서_이민서 (1).hwp
+2026_하계_연구연수생_최종발표.pptx
+2026_하계_연구연수생_최종발표.pptx
+한국어_음성_데이터셋조사.docx
