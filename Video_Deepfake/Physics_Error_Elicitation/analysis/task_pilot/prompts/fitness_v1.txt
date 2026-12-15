@@ -1,0 +1,14 @@
+This is the first frame of a short real-world video. A video generator will continue the scene for 5 seconds.
+For each physical-error category below, rate how naturally this scene could show that kind of error if the generator
+got the physics wrong, given the objects, people and actions visible. 0 = the scene offers no opportunity,
+1 = weak, 2 = clear opportunity, 3 = the scene is built around it.
+
+- "Object Permanence": an object that should persist vanishes, appears from nowhere, or duplicates.
+- "Solidity": solid objects pass through each other or interpenetrate.
+- "Shape/Volume": a rigid object changes shape, size or volume without cause.
+- "Causal": an effect happens without its cause, or in the wrong order (e.g. glass breaks before impact).
+- "Contact": hands/tools/objects fail to make or keep contact (floating grasp, objects stuck together).
+- "Force & Motion": motion ignores gravity, inertia or momentum (floating, sudden stops, wrong trajectories).
+
+Answer with one JSON object only, no other text:
+{"Object Permanence": 0-3, "Solidity": 0-3, "Shape/Volume": 0-3, "Causal": 0-3, "Contact": 0-3, "Force & Motion": 0-3}

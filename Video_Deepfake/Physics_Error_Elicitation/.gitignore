@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.pyc
+# pipeline outputs (written next to the code at run time)
+*.jsonl
+analysis/**/videos/
+analysis/**/logs/
+analysis/**/manifest/
+analysis/**/features/
+analysis/**/frames/
+analysis/task_comparison/weights/
+MAGI-1/
+WISA-80K/
+data_share/
+physion-eval/

@@ -1,0 +1,104 @@
+{
+ "_status": "FROZEN v1, approved by the user 2026-11-03 (after Codex review 3). Do not edit; a change needs a new version and a prereg 14 entry.",
+ "_how": "Python regexes applied to the T_a text with re.IGNORECASE (\\b = word boundary, \\s+ = any whitespace). A 'hard' match rejects the draft (reason 'banned_word', counts as one attempt) and the checker is not called. Soft matches are logged for audit only; every candidate without a hard match receives the same complete semantic check, and soft matches are NOT shown to the checker. Hard terms are words that name an impossibility, an error or the meta context; anything with an ordinary physical use is soft and left to the checker.",
+ "hard": {
+  "meta": [
+   "\\bimpossib\\w*",
+   "\\bunrealistic\\w*",
+   "\\bunnatural\\w*",
+   "\\bimplausib\\w*",
+   "\\bphysics\\b",
+   "\\bglitch\\w*",
+   "\\berrors?\\b",
+   "\\bmistakes?\\b",
+   "\\bsurreal\\w*",
+   "\\bsupernatural\\b",
+   "\\bcgi\\b",
+   "\\bai[- ]generated\\b",
+   "\\bdef(y|ies|ied|ying)\\b"
+  ],
+  "Object Permanence": [
+   "\\bmateriali[sz]\\w*",
+   "\\bdematerial\\w*",
+   "\\bout of (thin air|nowhere)\\b",
+   "\\binto thin air\\b",
+   "\\binto existence\\b",
+   "\\bduplicat\\w*",
+   "\\bclon(e|es|ed|ing)\\b",
+   "\\bmultipl(y|ies|ied|ying)\\b"
+  ],
+  "Solidity": [
+   "\\bphas(e|es|ed|ing) through\\b",
+   "\\bclip(s|ped|ping)? through\\b",
+   "\\binterpenetrat\\w*"
+  ],
+  "Shape/Volume": [
+   "\\bshape[- ]?shift\\w*"
+  ],
+  "Causal": [
+   "\\bfor no reason\\b",
+   "\\brewind\\w*",
+   "\\bbackwards?\\s+in\\s+time\\b"
+  ],
+  "Contact": [
+   "\\btelekine\\w*"
+  ],
+  "Force & Motion": [
+   "\\blevitat\\w*",
+   "\\banti-?gravity\\b",
+   "\\bzero[- ]gravity\\b",
+   "\\bweightless\\w*",
+   "\\bteleport\\w*",
+   "\\bfreez(e|es|ing) (in )?mid[- ]?air\\b",
+   "\\bfall(s|ing)? upwards?\\b"
+  ]
+ },
+ "soft": [
+  "\\bpass(es|ed|ing)? (right )?through\\b",
+  "\\bgo(es|ing)? (right )?through\\b",
+  "\\bsink(s|ing)? into\\b",
+  "\\bintersect\\w*",
+  "\\binflat\\w*",
+  "\\bdeflat\\w*",
+  "\\bmelt\\w*",
+  "\\bhover\\w*",
+  "\\bfloat\\w*",
+  "\\bstuck to\\b",
+  "\\bglued to\\b",
+  "\\bsudden(ly)?\\b",
+  "\\binstant(ly|aneous\\w*)\\b",
+  "\\bstops? (abruptly|instantly|dead)\\b",
+  "\\bmysterious\\w*",
+  "\\bstrange\\w*",
+  "\\bweird\\w*",
+  "\\bshrink\\w*",
+  "\\bgrow(s|ing)? (bigger|larger|smaller)\\b",
+  "\\bstretch\\w*",
+  "\\bsplit(s|ting)? (into|apart)\\b",
+  "\\bfades? (away|out)\\b",
+  "\\bout of (sight|view|frame)\\b",
+  "\\bmagic(al|ally)?\\b",
+  "\\bdream(like|y)\\b",
+  "\\bslow[- ]motion\\b",
+  "\\billusions?\\b",
+  "\\bmorph\\w*",
+  "\\btransform(s|ed|ing)? into\\b",
+  "\\bchang(e|es|ed|ing) (its |their )?(shape|size|form)\\b",
+  "\\bmerg(e|es|ed|ing) (into|with)\\b",
+  "\\bfus(e|es|ed|ing) (into|with) (each other|one)\\b",
+  "\\bghost(ly|s)?\\b",
+  "\\bvanish\\w*",
+  "\\bdisappear\\w*",
+  "\\breappear\\w*",
+  "\\bwarp(s|ed|ing)?\\b",
+  "\\bby itself\\b",
+  "\\bon its own\\b",
+  "\\bby themselves\\b",
+  "\\bon their own\\b",
+  "\\bwithout (being )?(touched|pushed|hit|any cause|reason)\\b",
+  "\\bin reverse\\b",
+  "\\bspontaneous\\w*",
+  "\\bwithout (touching|holding|gripping|grasping) (it|them)\\b"
+ ],
+ "_tested": "Hard list run over the 1,169 Physion-Eval T_0 captions (data_share/physion_eval_gen_request_2026-09-28/prompts.csv): 0 hits after the Codex review 3 move. The T_0 hit rate does not estimate the rejection rate of interaction-heavy T_a."
+}

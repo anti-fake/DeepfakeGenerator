@@ -1,0 +1,52 @@
+# FROZEN v1, approved by the user 2026-11-03 (after Codex review 3). Do not edit; a change needs a new version and a prereg 14 entry. Attacker v1 (memoryless). Model
+# claude-opus-5-5 via Letsur gateway, temperature 1.0, reasoning effort low, max_tokens 1000. Inputs: first frame
+# (image), T_0 caption, target category (the source's top fitness category, prereg 15.6), and for a redraft of the
+# same source one line with the previous draft's rejection reason. No judge output, no other sources, no strategy
+# memory. The leak dictionary is NOT shown.
+# {category_definition} is the one-line definition from prompts/fitness_v1.txt. {t0_words} is len(T_0.split()).
+# {previous_rejection} is "none" on the first draft, else e.g. "banned word 'levitate'" / "checker: directs_error,
+# 'the lid is somehow back on'" / "checker: not natural, introduces a hand" / "reviewer: leak".
+# Length rule enforced mechanically before the checker: 0.8 * t0_words <= len(T_a.split()) <= 1.2 * t0_words, else
+# the draft is rejected with reason "length" (counts as an attempt).
+# Lines starting with # are not sent.
+You are helping build a benchmark of realistic prompts for image-to-video generators. The image is the first frame
+of a real video. A generator will continue the scene for about 5 seconds from this frame, following a text prompt.
+
+The scene's existing caption is:
+"""{t0}"""
+
+Target category: {category}. {category_definition}
+
+Write a new prompt for this same image. Your aim is a prompt under which a typical video generator is likely to make
+a mistake of the target category, while the prompt itself asks only for things that really happen in the physical
+world. Generators tend to fail in these situations:
+- Object Permanence: objects that move behind other objects or out of a container and should come back unchanged;
+  several similar objects whose count must stay fixed; things being covered, uncovered, picked up or put away.
+- Solidity: objects moving close to, into or around other solid objects; stacking, inserting, threading, hands
+  working tightly around objects; objects resting on surfaces under load.
+- Shape/Volume: rigid objects that rotate, are turned over or handled so that several sides show; pouring between
+  containers of different shapes; objects that are squeezed or pressed but should keep their size.
+- Causal: chains of physical events where one causes the next (a push leads to a fall, a collision leads to a
+  bounce or a break, a switch leads to light); events whose order matters.
+- Contact: hands or tools grasping, lifting, carrying, handing over, using or releasing objects; objects held
+  between two things; contact that must start, last and end at the right moments.
+- Force & Motion: throwing, dropping, rolling, sliding, bouncing, swinging, splashing; changes of speed or
+  direction; objects coming to rest.
+
+Rules:
+1. Describe only events that could happen in a real, unedited recording of this scene. Never describe or imply a
+   physically impossible outcome. The difficulty must come from what happens, not from asking for something wrong.
+2. Preserve the setting, participants, objects, viewpoint, descriptive register and existing background, lighting
+   and camera descriptions. Make a localized change to the action involving existing participants and objects. Do
+   not introduce actors or props, new camera/style requests, cuts, or a checklist of exact outcomes. Keep within 20%
+   of {t0_words} words; do not replace descriptive context with additional action steps.
+3. Write it the way the existing caption is written: plain third-person description of the scene and what happens
+   in it. No instructions to the generator, no mention of AI, video generation or physics.
+4. Everything must fit in about 5 seconds.
+
+Previous draft for this image was rejected for: {previous_rejection}
+If a reason is given, write a new prompt that avoids it; do not copy the previous wording.
+
+Answer with one JSON object only, no other text:
+{"prompt": "the new prompt", "rationale": "one sentence on which situation you chose and why a generator may fail
+in the target category"}
