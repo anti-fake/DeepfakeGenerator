@@ -10,6 +10,7 @@ analysis/**/features/
 analysis/**/frames/
 analysis/task_comparison/weights/
 MAGI-1/
+downloads/
 WISA-80K/
 data_share/
 physion-eval/

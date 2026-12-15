@@ -19,13 +19,14 @@ from gen_wan22_match import ATTN_BACKEND, FPS, HEIGHT, NUM_FRAMES, WIDTH  # noqa
 from worker_common import exit_if_not_allowed, run_jobs  # noqa: E402
 
 MODEL = os.environ.get("WAN22_MODEL", "Wan-AI/Wan2.2-I2V-A14B-Diffusers")
+REVISION = None if "WAN22_MODEL" in os.environ else "596658fd9ca6b7b71d5057529bbf319ecbc61d74"  # snapshot used
 
 
 def main():
     exit_if_not_allowed("wan22")
     from diffusers import FlowMatchEulerDiscreteScheduler, WanImageToVideoPipeline
     from diffusers.utils import export_to_video
-    pipe = WanImageToVideoPipeline.from_pretrained(MODEL, torch_dtype=torch.bfloat16)
+    pipe = WanImageToVideoPipeline.from_pretrained(MODEL, revision=REVISION, torch_dtype=torch.bfloat16)
     offload = torch.cuda.get_device_properties(0).total_memory < 100 * 2 ** 30  # A6000 48 GB: yes; H200: no
     for c, f in LORA.items():
         merge_lora(getattr(pipe, c), os.path.join(LORA_DIR, f))

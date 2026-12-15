@@ -1,7 +1,9 @@
 """MAGI-1 24B, 480x832, 120 frames at 24 fps (config_f96.json: num_frames 96 already yields 120 frames, fps 24),
-vanilla sampling, on a job file. Same pipeline class and attributes as generator_i2v_multinode.py's vanilla path,
-but the video is the pipeline's own 24-fps save (the generator re-exports at fps=8) and the job's seed is applied
+vanilla sampling, on a job file. The video is the pipeline's own 24-fps save, and the job's seed is applied
 with set_random_seed before every video on every rank (the pipeline otherwise only seeds once from the config).
+Guidance is switched off with pipe.enable_guidance, which exists only in the locally modified MAGI-1 tree used for
+the 2nd-year videos (see README); on the unmodified fork the V-JEPA model still loads and the guidance pass runs with
+scale 0.
 usage (repo root): CUDA_VISIBLE_DEVICES=a,b torchrun --nproc_per_node=2 --rdzv-backend=c10d \
     --rdzv-endpoint=localhost:<port> analysis/task_pilot/magi/worker_magi.py <jobs.json>
 """

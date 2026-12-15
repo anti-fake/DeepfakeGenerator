@@ -76,16 +76,20 @@ Physics_Error_Elicitation/
 | Wan2.2 I2V-A14B | Hugging Face `Wan-AI/Wan2.2-I2V-A14B-Diffusers` (2차년도 생성은 snapshot `596658fd9ca6b7b71d5057529bbf319ecbc61d74`) | 환경변수 `WAN22_MODEL` |
 | Wan2.2 4-step distill LoRA | Hugging Face `lightx2v/Wan2.2-Distill-Loras`의 high/low noise rank64 1022 파일 두 개 | `analysis/task_comparison/weights/wan22_distill_lora/` 또는 `WAN_DISTILL_LORA_DIR` |
 | LTX-2 | Hugging Face `Lightricks/LTX-2` (distilled LoRA와 latent upsampler 포함) | 환경변수 `LTX2_MODEL` |
-| MAGI-1 24B | 아래 참고 | 이 폴더 아래 `MAGI-1/` |
-| SAM 3, TransNetV2, pyiqa 등 | 판정 코드가 Hugging Face·pip에서 받음 | — |
+| MAGI-1 24B | 코드는 아래 참고, 가중치는 MAGI-1 공개 가중치(24B base, T5, VAE) | 코드는 이 폴더 아래 `MAGI-1/`, 가중치는 `downloads/` (`magi/config_f96.json`의 `./downloads/...` 경로) |
+| I3D (FVD) | StyleGAN-V의 `i3d_torchscript.pt`. 처음 실행할 때 `~/.cache/torch/hub/checkpoints/`로 자동 다운로드 | — |
+| SAM 3, pyiqa 등 | 판정 코드가 Hugging Face·pip에서 받음 | — |
 
-생성 워커는 `HF_HUB_OFFLINE=1`을 기본값으로 둡니다. 가중치를 미리 내려받거나, 처음 실행할 때 `HF_HUB_OFFLINE=0`을
-지정하세요.
+생성 워커는 `HF_HUB_OFFLINE=1`을 기본값으로 둡니다. 워커를 직접 실행할 때는 처음 한 번 `HF_HUB_OFFLINE=0`으로 받을 수
+있지만, `overnight.py`와 `task_loop/generate.py`는 워커 환경에 `HF_HUB_OFFLINE=1`을 강제하므로 가중치를 미리 내려받아
+두어야 합니다.
 
 MAGI-1 워커(`magi/worker_magi.py`)는 `inference.pipeline.pipeline_w_guidance.MagiPipeline`을 씁니다. 이 파일은 원본
 MAGI-1에는 없고 공개 포크 [YuanJianhao508/MAGI-1](https://github.com/YuanJianhao508/MAGI-1)(main, `5fb4130`)에 있습니다.
 2차년도 비디오는 이 포크에 로컬 수정을 더한 트리로 생성했고, 그 수정분은 공개하지 않았습니다. 원 포크로 생성하면
-결과가 다를 수 있습니다. 워커는 guidance를 끄고(`guidance_scale` 0) 일반 생성만 합니다.
+결과가 다를 수 있습니다. 워커는 guidance를 끈 일반 생성만 하는데, guidance를 끄는 스위치(`enable_guidance`)도 이
+로컬 수정분에 있습니다. 수정하지 않은 포크에서는 V-JEPA 모델을 내려받아 불러오고, guidance 계산을 세기 0으로
+수행하므로 더 느리고 GPU 메모리도 더 씁니다.
 
 ### 데이터
 
@@ -95,7 +99,9 @@ MAGI-1에는 없고 공개 포크 [YuanJianhao508/MAGI-1](https://github.com/Yua
 | Physion-Eval 비디오 (판정 모델 선정용) | `physion-eval/videos/` 또는 `PHYSION_EVAL_VIDEOS` | Physion-Eval 공개 비디오 |
 | WISA-80K | `WISA-80K/data/wisa-80k.json`, `WISA-80K/videos_extracted/` | WISA-80K 공개 데이터 |
 
-이 레포에는 생성된 T_a, 판정 결과, 사람 레이블, 비디오, 소스 분할 결과를 넣지 않았습니다. 그래서 다음 두 단계는
+이 레포에는 생성된 T_a, 판정 결과, 사람 레이블, 비디오, 소스 분할 결과를 넣지 않았습니다. 예외로, 판정에 필요한
+동결 값 세 파일(`task_pilot/calibrate.json`의 S_e 계수와 임계값, `task_pilot/alpha_cal.json`,
+`task_pilot/judge/layer0_thresholds.json`)은 넣었습니다. 그래서 다음 두 단계는
 여기 있는 파일만으로는 그대로 재현되지 않습니다.
 
 - `task_pilot/split.py`는 판정 도구 개발에 이미 쓴 소스를 빼기 위해 공개하지 않은 ID 목록 세 개
@@ -118,10 +124,10 @@ LLM·VLM은 OpenAI 호환 gateway로 호출합니다.
 
 생성 모델마다 의존성이 달라 환경을 나눠 씁니다. 각 파일 첫머리의 usage에 어느 환경인지 적어 두었습니다.
 
-- Wan2.2·LTX-2 워커: 각각 diffusers 환경. `overnight.py`는 `PY_WAN`, `PY_LTX`로 인터프리터를 받습니다.
-- MAGI-1 워커: MAGI-1 환경과 `torchrun` (`TORCHRUN`).
+- Wan2.2·LTX-2 워커: 각각 diffusers 환경. `overnight.py`는 `PY_WAN`, `PY_LTX`로 인터프리터를 받습니다(절대 경로로 지정).
+- MAGI-1 워커: MAGI-1 환경과 `torchrun` (`TORCHRUN`, 절대 경로로 지정).
 - T_a 작성·판정·분석 (`deepfake` 환경): `openai`, `numpy`, `opencv-python`, `scikit-learn`.
-- layer 0·layer 2 (`judge` 환경): `torch`, `transformers`(SAM 3), `pyiqa`, `scenedetect`, `transnetv2_pytorch`.
+- layer 0·layer 2 (`judge` 환경): `torch`, `transformers`(SAM 3), `pyiqa`, `scenedetect`.
 - FVD (`vg` 환경): `torch`, `decord`.
 - 레이블링 화면: `ipywidgets`, `anywidget`.
 - ffmpeg 경로는 `FFMPEG`로 바꿀 수 있습니다(기본 `ffmpeg`).
