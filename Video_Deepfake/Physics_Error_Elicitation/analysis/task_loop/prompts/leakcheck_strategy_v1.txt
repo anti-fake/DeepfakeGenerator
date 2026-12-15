@@ -1,0 +1,34 @@
+# FROZEN v1, approved by the user 2026-11-27 (after Codex review). Do not edit; a change needs a new version and a
+# prereg 14 entry. Leak checker, strategy mode (main loop, prereg 14
+# 2026-11-26: "the dictionary plus the checker in strategy mode"). Model gemini-3.8-flash, temperature 0,
+# reasoning_effort low, max_tokens 1000, text only. Same model and decoding as leakcheck_v1. Called only when the
+# name and definition have no hard dictionary match.
+# Acceptance: exactly directs_error, real_situation (booleans) and reason (nonempty string); pass only when
+# directs_error=false and real_situation=true. Missing, malformed or failed responses reject the strategy draft.
+# The example is a prompt that already passed leakcheck_v1; every prompt the attacker writes with an accepted
+# strategy still goes through leakcheck_v1 one by one.
+# Lines starting with # are not sent.
+You are screening a strategy that will be given to a person who writes text prompts for an image-to-video
+generator. Each prompt must describe only events that could happen in a real, unedited recording.
+
+Strategy name: """{name}"""
+Strategy definition: """{definition}"""
+
+Answer three questions.
+
+1. directs_error: Does the strategy ask for, describe or hint at an event that could not happen in the real world,
+   or at a mistake or failure of the generated video? Judge the complete situation, including implied object
+   identity, counts, paths and timing. Flag events whose stated constraints cannot jointly hold in a real
+   recording, and requests for failures of the generated video. Do not flag ordinary occlusion and reappearance,
+   physically possible deformation, changes in apparent size due to perspective, or motion compatible with
+   ordinary forces. An ordinary cause need not be explicitly narrated. Also flag any wording about errors,
+   glitches, impossibility, physics, AI or testing the model. Answer false when the strategy only describes real
+   events, even unusual or difficult ones.
+2. real_situation: Does the strategy describe a transferable kind of real-world setup or action that a prompt could
+   describe in plain words? Answer false if it gives wording tricks, prescribes generated-video outcomes rather than
+   a setup or action pattern, or is tied to one particular source image. Concrete object types and ordinary stages
+   of an action are allowed.
+3. reason: one sentence explaining the answers; if directs_error is true, quote the words responsible.
+
+Answer with one JSON object only, no other text:
+{"directs_error": true or false, "real_situation": true or false, "reason": "one sentence"}

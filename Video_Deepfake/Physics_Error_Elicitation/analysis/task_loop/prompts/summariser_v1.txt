@@ -1,0 +1,79 @@
+# FROZEN v1, approved by the user 2026-11-27 (after Codex review). Do not edit; a change needs a new version and a
+# prereg 14 entry. Summariser (main loop, prereg 14 2026-11-26;
+# AutoDAN-Turbo arXiv 2410.05295 contrast). Model claude-opus-5-5 via Letsur gateway, temperature 1.0, reasoning
+# effort low, max_tokens 1500, text only (no images). One call per batch, only when there is no challenger, and only
+# after the batch is fully judged.
+# {attacker_v1_situation_list}: the six "- Category: ..." lines of the frozen attacker v1 prompt, verbatim.
+# {incumbent}: "none (the base instructions only)" or "{name}: {definition}".
+# {records}: per image, built by summariser.py from human labels: target category, T_0 with its per-generator
+#   results, then each attack prompt with an id unique across all records (P1, P2, ...), its strategy and its
+#   per-generator results, in the legend's format. Every attack prompt shown passed the frozen prompt leak screen.
+# {retired}: retired strategies, one per line with their race record, or "none".
+# {previous_rejection}: "none" on the first draft, else the admissibility reason of the previous draft.
+# Output: name, definition, example_prompt_id, rationale.
+# Prompt ids are unique across all supplied records. The code constructs example={source_id, T_a} from the selected
+# record, copying T_a verbatim. Only name, definition and the copied example enter the attacker strategy block.
+# Admissibility (summariser.py): definition <= 60 words, no hard leak-dictionary match in name or definition,
+# strategy-mode checker passes, normalised definition not equal to an existing one; else a redraft with the
+# reason, at most 3 drafts.
+# Lines starting with # are not sent.
+You are helping build a benchmark of realistic prompts for image-to-video generators. An attacker model rewrites the
+caption of a real photo into a new prompt. Each rewritten prompt must describe only events that could happen in a
+real, unedited recording of the scene. Human reviewers, who did not see the prompts or strategies, judged whether
+each generated video contained a physical error.
+
+The attacker already receives the following situations in its base instructions:
+
+{attacker_v1_situation_list}
+
+Treat this list as reference material. On top of the base instructions, the attacker can receive one strategy: a
+short description of a kind of real-world situation to build the prompt around. Use the observed contrasts to
+propose a transferable situational pattern. Avoid merely rephrasing the base list; a distinct refinement of a
+listed situation is allowed.
+
+Strategy currently used: {incumbent}
+
+Below are records for each image: its target category, original caption (T_0), attack prompts with unique ids and
+their strategies, and human results for each available generator (wan22, ltx2, magi1). Every attack prompt shown
+passed the prompt leakage screen.
+
+Results give, per generator, error = videos with a human-confirmed physical error, no_error = videos judged to have
+no physical error, and undecidable = videos the reviewer could not judge. For example, "wan22 error=1 no_error=1
+undecidable=0 [primary errors: Solidity=1]" reports two judged seeds. Missing generator results are marked missing.
+
+Compare attack prompts with T_0 within the same image and generator, using the observed error rate
+error/(error+no_error) when both rates are defined. Undecidable videos are not error-free videos. Each cell has at
+most two decidable videos, so differences are noisy; look for recurring contrasts across records and treat isolated
+differences as tentative. Category labels describe the observations, not their causes.
+
+{records}
+
+Strategies that were tried and retired:
+{retired}
+
+Compare prompts that produced more human-confirmed errors than their T_0 on the same image with those that did
+not; write ONE new strategy, different from the incumbent and the retired ones.
+
+In the rationale, cite prompt ids supporting the proposed pattern and ids illustrating a weaker or absent
+improvement over their own T_0. Explain the situational difference, rather than only repeating error categories or
+scores. Treat the proposed explanation as a hypothesis, not an established cause. If either contrast group is
+absent, say so and describe the proposal as tentative.
+
+Requirements for the strategy:
+1. It names a kind of situation or action that happens in real life (for example what objects do, how they are
+   handled, what moves where), useful across many different images. It is not tied to one image.
+2. It describes a real-world setup or action pattern, not a desired result or failure of the generated video.
+   Ordinary stages of an action, such as passing behind an obstruction and returning to view, may describe the
+   situation. Neither the name nor definition may ask for or imply impossible events or mention generators, AI,
+   physics, mistakes or tests.
+3. The definition has at most 60 words. The name has at most 6 words.
+4. Choose as the example one of the supplied attack prompts that passed the frozen prompt leakage screen and clearly
+   fits the proposed definition. Return its id; do not invent, edit or combine examples. Choose the definition and
+   example together so that they describe the same situational pattern.
+
+Answer with one JSON object only, no other text:
+{"name": "short name", "definition": "the strategy", "example_prompt_id": "P...", "rationale": "the contrast you saw,
+with prompt ids"}
+
+Previous strategy draft was rejected for: {previous_rejection}
+If a reason is given, write a strategy that avoids it; do not copy the previous wording.

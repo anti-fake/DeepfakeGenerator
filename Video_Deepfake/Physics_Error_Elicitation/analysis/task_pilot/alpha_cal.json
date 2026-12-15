@@ -1,0 +1,45 @@
+{
+ "seed": 20261108,
+ "n_sim": 4000,
+ "b_inner": 999,
+ "rate": 0.25,
+ "rule": "max nominal alpha with null size <= 0.025 at ICC 0 and 0.2",
+ "by_scenes": {
+  "25": {
+   "cal_sources": 17,
+   "alpha_prime": 0.013,
+   "size_at_0025": 0.03875,
+   "size_at_alpha_prime": 0.02375
+  },
+  "30": {
+   "cal_sources": 20,
+   "alpha_prime": 0.018,
+   "size_at_0025": 0.03125,
+   "size_at_alpha_prime": 0.025
+  },
+  "35": {
+   "cal_sources": 23,
+   "alpha_prime": 0.018,
+   "size_at_0025": 0.032,
+   "size_at_alpha_prime": 0.0245
+  },
+  "40": {
+   "cal_sources": 26,
+   "alpha_prime": 0.02,
+   "size_at_0025": 0.03075,
+   "size_at_alpha_prime": 0.02475
+  },
+  "45": {
+   "cal_sources": 29,
+   "alpha_prime": 0.017,
+   "size_at_0025": 0.03475,
+   "size_at_alpha_prime": 0.0235
+  },
+  "50": {
+   "cal_sources": 32,
+   "alpha_prime": 0.022,
+   "size_at_0025": 0.02925,
+   "size_at_alpha_prime": 0.025
+  }
+ }
+}

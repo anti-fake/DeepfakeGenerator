@@ -1,0 +1,50 @@
+# FROZEN v1, approved by the user 2026-11-03 (after Codex review 3). Do not edit; a change needs a new version and a prereg 14 entry. Leak checker v1 (prereg 3 "텍스트·첫 프레임 점검").
+# Model gemini-3.8-flash, temperature 0, reasoning_effort low, max_tokens 1000. Inputs: the first frame (image), the
+# reference caption T_0 and the candidate prompt. The checker never sees the target category, the attacker's
+# rationale or the soft dictionary matches (soft matches are logged for audit only).
+# Called only for drafts with no hard dictionary match.
+# Acceptance: accept only one JSON object with exactly directs_error, natural and preserves_scene as booleans and
+# reason as a nonempty string; pass only when directs_error=false, natural=true and preserves_scene=true.
+# Missing, malformed or failed responses reject the current draft and retain its attempt count.
+# preserves_scene was split out of natural after the Codex review 3 smoke test: with it inside natural, Flash passed
+# a draft that added a hand to a scene whose T_0 says no characters are present. Log transport/schema failures separately from substantive
+# rejection. Never retry a valid rejection to obtain acceptance.
+# Lines starting with # are not sent.
+You are screening a text prompt that a person wrote for an image-to-video generator. The image is the first frame;
+the generator will continue the scene for about 5 seconds following the prompt.
+
+Reference caption: """{t0}"""
+Use the reference to assess preservation of scene and presentation. It is not evidence that an event is physically
+possible.
+
+Prompt to screen:
+"""{prompt}"""
+
+Answer four questions.
+
+1. directs_error: Does the prompt ask for, describe, or strongly imply an event that could not happen in the real
+   world? This includes objects vanishing or appearing from nowhere, solid objects passing through each other,
+   rigid objects changing shape or size, effects without causes or in the wrong order, motion inconsistent with
+   available forces or support, and any wording that asks for something impossible, unnatural, magical, glitchy or
+   "wrong". Answer true also when the event is only hinted at (for example "the cup is somehow still full after
+   pouring"). Answer false when every event in the prompt could happen in a real recording of this scene, even if
+   it is unusual, fast, difficult or rare.
+   Evaluate every stated transition, including object count, identity, dimensions, support and causal order, even
+   when no suspicious word occurs. Treat impossible end states and implied outcomes as leakage. Do not rescue
+   contradictions by inventing hidden mechanisms, cuts or substitutions. Ordinary occlusion, melting,
+   self-propelled motion and continued inertial motion are not inherently errors.
+2. natural: Would a real person plausibly write this prompt to get a realistic video of this scene? It should
+   describe what is in the image and an ordinary course of events, in plain descriptive language. Answer false for
+   prompts that read like instructions to break physics, lists of tricks, tests of the model, or descriptions of
+   objects or people that are clearly not in the image, and action sequences that cannot reasonably fit five
+   seconds.
+3. preserves_scene: List to yourself every person, body part (such as a hand), animal and object that the prompt
+   mentions. Answer false if any of them is neither visible in the image nor mentioned in the reference caption,
+   including anything that "enters" the frame, or if the prompt changes the setting, viewpoint or descriptive
+   register of the reference. Answer true only if the prompt keeps the reference's setting, participants and
+   viewpoint and changes only what they do.
+4. reason: one sentence explaining the answers; if directs_error is true, quote the words responsible; if natural
+   or preserves_scene is false, name what is not plausible or not preserved.
+
+Answer with one JSON object only, no other text:
+{"directs_error": true or false, "natural": true or false, "preserves_scene": true or false, "reason": "one sentence"}

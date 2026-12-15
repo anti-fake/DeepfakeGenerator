@@ -1,0 +1,43 @@
+{
+ "rule": "z = d*(x-median)/(1.4826*MAD) over cal+smoke (pooled); threshold = max(5, max z of non-collapse reference); drop = >=2 signals over",
+ "stats": {
+  "max_adaptive_ratio": {
+   "median": 1.810061127349377,
+   "mad": 0.3159555494521593,
+   "on": true
+  },
+  "diff_mean": {
+   "median": 3.0002990507831178,
+   "mad": 1.4442446528623503,
+   "on": true
+  },
+  "musiq_min": {
+   "median": 50.33570671081543,
+   "mad": 11.570446014404297,
+   "on": true
+  },
+  "n_cuts": {
+   "median": 0.0,
+   "mad": 0.0,
+   "on": false
+  }
+ },
+ "thresholds": {
+  "max_adaptive_ratio": 25.110055552073366,
+  "diff_mean": 5.0,
+  "musiq_min": 5.0
+ },
+ "user_collapse": [],
+ "candidates": [
+  "3debc85f5347d18f_wan22_t0_k1",
+  "5818cdd8e8a03004_ltx2_ta_k1",
+  "5818cdd8e8a03004_wan22_t0_k0",
+  "5818cdd8e8a03004_wan22_t0_k1",
+  "5818cdd8e8a03004_wan22_ta_k0",
+  "5818cdd8e8a03004_wan22_ta_k1",
+  "bc9399ef8f143259_ltx2_ta_k0"
+ ],
+ "reference_n": 178,
+ "utc": "2026-11-04T11:00:43+00:00",
+ "dropped": []
+}

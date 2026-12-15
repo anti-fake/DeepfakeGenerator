@@ -1,0 +1,21 @@
+{
+ "purpose": "Pick the VLM judge (layer 3) model x input mode to carry into the pilot. Does not set its judge weight; the pilot per-layer pre-registered test does.",
+ "plan": "internal planning note (not released)",
+ "videos": "set.json: Physion-Eval Wan 2.2, 60 glitch (seed 0 from the 178 hand-checked localization videos, severity 3-5) + 60 No Issue (seed 0 from 213 after the geophys_reval exclusion rules; 215 has_glitches=0 minus 2 with severity set)",
+ "models": ["gemini-3.8-flash", "gemini-4-argon", "gemini-3.1-pro-preview"],
+ "modes": {"V": "whole mp4 as a file part (data:video/mp4;base64), extra_body media_resolution=MEDIA_RESOLUTION_HIGH (~280 tokens/frame at ~1 fps)",
+           "F": "24 frames, np.rint(np.linspace(0,n-1,24)), JPEG q90, each preceded by 't=X.XXs', extra_body media_resolution=MEDIA_RESOLUTION_LOW (~280 tokens/image)"},
+ "settings": {"reasoning_effort": "low", "temperature": 0, "max_tokens": 4000, "reps": 2, "concurrency": 4},
+ "prompt": "PROMPT in run_screen.py (frozen by sha256 below); no hints about category or time; file name sent as clip.mp4",
+ "retry": "one retry if the reply does not parse or a V call has prompt_tokens < min_video_prompt_tokens; still failing -> scored as wrong (glitch 0, clean 10) and excluded from localization hits/consistency",
+ "min_video_prompt_tokens": 1000,
+ "cost_cap": 15.0,
+ "cost_cap_rule": "jobs run rep 0 for every video and condition before rep 1; if the cap stops the run, each video's score is the mean of the reps it has",
+ "primary_metric": "AUC of the per-video score (mean over reps) separating the 60 glitch from the 60 clean videos; 95% CI from 10,000 stratified video bootstrap resamples, seed 3",
+ "localization": "glitch videos: share of reps whose intervals (only when implausible=true) come within 0.5 s of any human interval, averaged per video; null = human times permuted across glitch videos, 10,000 permutations, seed 0, one-sided p. Report only.",
+ "consistency": "rep agreement of implausible, mean |score difference|. Report only.",
+ "category_match": "share of glitch reps whose category equals the human Glitch_Category. Report only.",
+ "selection_rule": "No qualification bar (user decision 2026-10-29). Select the condition with the highest AUC point estimate; if cheaper conditions have AUC within 0.03 of that best, select the cheapest of them (cost = mean estimated_cost per video-rep). The CI is reported; if the selected condition's CI lower bound is <= 0.5, it still goes to the pilot with the note 'not distinguishable from chance on this sample'. Localization does not enter the selection; when AUCs are comparable the better-localizing condition is shown to the user too.",
+ "smoke": "smoke.jsonl (3 videos x 6 conditions, F at default high resolution) and smoke_f.jsonl (1 video x F low) are not used for scoring",
+ "limits": ["No Issue labels may contain errors", "glitch videos are those with readable times", "measures cross-video glitch-vs-clean separation within Wan only; performance on our T_a videos is the pilot's job"]
+}
