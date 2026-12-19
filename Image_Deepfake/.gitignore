@@ -1,0 +1,8 @@
+**/.pixi/
+**/__pycache__/
+/coco_annotation/.hf/
+/coco_annotation/models/
+/coco_annotation/generation_out*/
+/coco_annotation/annotation_app/*.sqlite3*
+/coco_annotation/annotation_exports/
+/coco_annotation/outputs/datasets/
