@@ -1,0 +1,3 @@
+[submodule "image-loco-upstream"]
+	path = Image_Deepfake/loco/upstream
+	url = https://github.com/ecrireme/LOCO.git

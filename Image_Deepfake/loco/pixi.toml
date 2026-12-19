@@ -1,0 +1,20 @@
+[workspace]
+name = "loco-shadow-generation"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+python = "3.12.*"
+
+[pypi-dependencies]
+numpy = "==2.2.6"
+opencv-python-headless = "==4.12.0.88"
+pillow = "==11.2.1"
+
+[activation.env]
+OPENBLAS_NUM_THREADS = "1"
+
+[tasks]
+download-dataset = "python download_dataset.py"
+generate = "python generate.py"
+select = "python select_dataset.py"
