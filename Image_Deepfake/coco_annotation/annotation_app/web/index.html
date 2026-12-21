@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="COCO 생성 이미지와 캡션을 보며 이상한 부분의 위치와 메모를 기록합니다.">
+  <title>COCO 이미지 검수</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>COCO 이미지 검수</h1>
+    <div class="top-actions">
+      <label class="author" for="author">작성자 <input id="author" maxlength="80" placeholder="선택 입력"></label>
+      <a class="button secondary" href="/api/export">JSONL 내보내기</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="image-browser" aria-labelledby="image-list-title">
+      <header class="list-header">
+        <h2 id="image-list-title">이미지 목록</h2>
+        <label class="filter">
+          <span class="sr-only">모델</span>
+          <select id="filter" disabled><option value="">전체 모델</option></select>
+        </label>
+        <div id="list-view" class="list-view" role="group" aria-label="작성 상태로 보기">
+          <button type="button" data-view="all" aria-pressed="true" disabled>전체</button>
+          <button type="button" data-view="ready" aria-pressed="false" disabled>작성 완료</button>
+          <button type="button" data-view="skipped" aria-pressed="false" disabled>넘긴 목록</button>
+        </div>
+        <span id="progress" class="progress" aria-live="polite">이미지 불러오는 중</span>
+      </header>
+      <ol id="image-list" class="image-list" aria-label="이미지 선택"></ol>
+      <p id="list-empty" class="list-empty" hidden></p>
+      <nav class="list-pagination" aria-label="이미지 목록 페이지">
+        <button id="list-prev" type="button" class="secondary" disabled aria-label="목록 이전 페이지">이전</button>
+        <span id="list-range" aria-live="polite"></span>
+        <button id="list-next" type="button" class="secondary" disabled aria-label="목록 다음 페이지">다음</button>
+      </nav>
+    </aside>
+
+    <section class="viewer" aria-label="검수 이미지">
+      <div class="zoom-bar" role="group" aria-label="이미지 확대·축소">
+        <button id="zoom-out" class="secondary" type="button" aria-label="축소" title="축소" disabled>−</button>
+        <button id="zoom-reset" class="secondary zoom-level" type="button" aria-label="기본 배율로 돌아가기" title="기본 배율로 돌아가기" disabled>100%</button>
+        <button id="zoom-in" class="secondary" type="button" aria-label="확대" title="확대" disabled>+</button>
+      </div>
+      <div class="canvas">
+        <div id="image-viewport" class="image-viewport" role="region" aria-label="확대 이미지 스크롤 영역" hidden>
+          <button id="target" class="image-target" type="button" aria-label="이미지에서 참조 지점 선택" disabled>
+            <img id="image" alt="" draggable="false">
+            <span id="markers" class="markers" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p id="image-error" class="image-error" hidden>이미지를 불러오지 못했어요.</p>
+        <p id="image-empty" class="image-error" hidden>이 목록에 표시할 이미지가 없어요.</p>
+      </div>
+      <nav class="navigation" aria-label="이미지 이동">
+        <button class="secondary" type="button" id="prev" disabled>이전</button>
+        <form id="jump" class="jump">
+          <label class="sr-only" for="position">이미지 번호</label>
+          <input id="position" type="number" min="1" inputmode="numeric" disabled>
+          <span id="total" aria-hidden="true"></span>
+        </form>
+        <button class="secondary" type="button" id="next" disabled>다음</button>
+      </nav>
+    </section>
+
+    <aside class="details" aria-label="캡션 및 메모">
+      <section class="caption-panel" aria-labelledby="caption-title">
+        <div id="model" class="model" hidden></div>
+        <h2 id="caption-title">COCO 캡션</h2>
+        <p id="caption" class="caption" lang="en"></p>
+        <p id="identity" class="identity"></p>
+      </section>
+
+      <section class="annotation-panel" aria-labelledby="notes-title">
+        <div class="annotation-header">
+          <h2 id="notes-title"><label for="notes">이상한 점</label></h2>
+          <button id="reference" type="button" class="secondary reference-button" aria-pressed="false" disabled>위치 참조 추가</button>
+        </div>
+        <p id="reference-help" class="help">글에 위치를 넣을 곳에 커서를 두고 버튼을 누른 다음, 이미지에서 지점을 선택하세요.</p>
+        <textarea id="notes" aria-describedby="reference-help" maxlength="20000" rows="9" placeholder="이미지에서 이상해 보이는 부분을 적어 주세요." disabled></textarea>
+        <div id="reference-list" class="reference-list" aria-label="메모에 연결된 위치" hidden></div>
+        <div class="annotation-footer">
+          <span id="status" role="status" aria-live="polite">불러오는 중</span>
+          <div class="annotation-actions">
+            <button id="skip" type="button" class="secondary" title="큰 문제가 없는 이미지로 기록하고 다음으로 이동" disabled>넘기기</button>
+            <button id="save" type="button" class="primary" disabled>작성 완료</button>
+          </div>
+        </div>
+        <section id="translation" class="translation" aria-labelledby="translation-title" hidden>
+          <h3 id="translation-title">영어 번역</h3>
+          <p id="translation-notice" class="help" hidden></p>
+          <p id="translation-note" class="translation-note" lang="en" hidden></p>
+        </section>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>

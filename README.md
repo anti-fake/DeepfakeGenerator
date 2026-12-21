@@ -10,6 +10,7 @@
 |---|---|---|---|
 | 1차년도 (2025) | 이미지 | `02_autolabel.py`, `analayze_meanvar.py`, `mscoco_gen_flux_sana.py` | 자동 라벨링, 이미지 생성 |
 | 1차년도 (2025) | 이미지 | [`gen_inpaint_dataset`](gen_inpaint_dataset) | 인페인팅 기반 조작 데이터셋 생성 |
+| 2차년도 (2026) | 이미지 | [`Image_Deepfake`](Image_Deepfake) | COCO 캡션 기반 이미지 생성·어노테이션, LOCO 그림자 오류 생성 |
 | 2차년도 (2026) | 비디오 | [`Video_Deepfake/Physics_Error_Elicitation`](Video_Deepfake/Physics_Error_Elicitation) | 물리 오류 유도 비디오 합성과 오류 레이블링 |
 
 ### 1) Autolabel (자동 라벨링)
